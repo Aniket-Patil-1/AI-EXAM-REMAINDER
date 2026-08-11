@@ -1,0 +1,1216 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Exam Reminder</title>
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --dark-blue: #071a35;
+            --blue: #0d2a52;
+            --gold: #c9a227;
+            --light-gold: #f5e8b5;
+            --white: #ffffff;
+            --background: #f7f8fa;
+            --text: #172033;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: var(--dark-blue);
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .logo h1 {
+            font-size: 21px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .header-text {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+
+        /* =========================
+           WELCOME
+        ========================= */
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 30px;
+            color: var(--dark-blue);
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           ADD EXAM CARD
+        ========================= */
+
+        .form-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(7, 26, 53, 0.07);
+            margin-bottom: 25px;
+        }
+
+        .form-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-title-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--light-gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .form-title h2 {
+            color: var(--dark-blue);
+            font-size: 20px;
+        }
+
+        .form-title p {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 3px;
+        }
+
+
+        /* FORM */
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            background: #fafafa;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+        }
+
+
+        /* BUTTON */
+
+        .add-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: var(--dark-blue);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .add-btn:hover {
+            background: var(--blue);
+            transform: translateY(-1px);
+        }
+
+        .add-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+
+        /* STATUS */
+
+        #status {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+
+
+        /* =========================
+           EXAMS
+        ========================= */
+
+        .exams {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(7, 26, 53, 0.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+            color: var(--dark-blue);
+        }
+
+        .exam-count {
+            background: var(--light-gold);
+            color: #856d12;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+
+        /* EXAM CARD */
+
+        .exam-card {
+            position: relative;
+            background: #fcfcfd;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+            transition: 0.25s;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(7, 26, 53, 0.07);
+        }
+
+        .exam-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exam-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subject-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--dark-blue);
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .exam-card h3 {
+            color: var(--dark-blue);
+            font-size: 15px;
+        }
+
+
+        /* DELETE */
+
+        .delete-btn {
+            background: #fff1f2;
+            color: #be123c;
+            border: none;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .delete-btn:hover {
+            background: #ffe4e6;
+        }
+
+
+        /* EXAM DETAILS */
+
+        .exam-info {
+            margin-top: 13px;
+            color: var(--gray);
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        .countdown {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: var(--light-gold);
+            color: #806812;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           AI BOX
+        ========================= */
+
+        .ai-box {
+            background: var(--dark-blue);
+            color: white;
+            padding: 27px;
+            border-radius: 18px;
+            border: 1px solid #19375d;
+            box-shadow: 0 8px 30px rgba(7, 26, 53, 0.14);
+            height: fit-content;
+        }
+
+        .ai-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .ai-box h2 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .ai-box p {
+            color: #cbd5e1;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .ai-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            background: var(--gold);
+            color: var(--dark-blue);
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .ai-button:hover {
+            background: #e0bc3d;
+        }
+
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+            color: var(--gray);
+            text-align: center;
+            padding: 35px 10px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .header-text {
+                display: none;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .form-card,
+            .exams,
+            .ai-box {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🤖
+            </div>
+
+            <h1>
+                Exam<span>AI</span>
+            </h1>
+
+        </div>
+
+        <div class="header-text">
+            Smart Exam Reminder
+        </div>
+
+    </header>
+
+
+
+    <div class="container">
+
+
+        <!-- =========================
+             WELCOME
+        ========================= -->
+
+        <div class="welcome">
+
+            <h2>
+                Plan. Prepare. Succeed.
+            </h2>
+
+            <p>
+                Add your upcoming exams and let ExamAI
+                help you stay on track.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             ADD EXAM
+        ========================= -->
+
+        <div class="form-card">
+
+            <div class="form-title">
+
+                <div class="form-title-icon">
+                    📅
+                </div>
+
+                <div>
+
+                    <h2>
+                        Add New Exam
+                    </h2>
+
+                    <p>
+                        Enter your exam details below
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div>
+
+                    <label>
+                        Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="e.g. Mathematics"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Exam Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Exam Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="time"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                id="addButton"
+                onclick="addExam()"
+            >
+
+                🔔 Set Exam Reminder
+
+            </button>
+
+
+            <div id="status"></div>
+
+        </div>
+
+
+
+        <!-- =========================
+             DASHBOARD
+        ========================= -->
+
+        <div class="dashboard">
+
+
+            <!-- EXAMS -->
+
+            <div class="exams">
+
+                <div class="section-header">
+
+                    <h2>
+                        📚 Upcoming Exams
+                    </h2>
+
+                    <span
+                        class="exam-count"
+                        id="examCount"
+                    >
+                        0 Exams
+                    </span>
+
+                </div>
+
+
+                <div id="examList">
+
+                    <div class="empty">
+
+                        🎓 No exams added yet.
+
+                        <br>
+
+                        Add your first exam above
+                        to get started.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AI ASSISTANT -->
+
+            <div class="ai-box">
+
+                <div class="ai-icon">
+                    ✨
+                </div>
+
+                <h2>
+                    AI Study Assistant
+                </h2>
+
+                <p id="aiMessage">
+
+                    Add your exams and get a
+                    personalized study recommendation.
+
+                </p>
+
+
+                <button
+                    class="ai-button"
+                    onclick="generateSuggestion()"
+                >
+
+                    ✨ Generate Study Tip
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <footer>
+
+            Made for smarter studying
+            <span>•</span>
+            ExamAI © 2026
+
+        </footer>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* =================================================
+           n8n WEBHOOK URL
+
+           PUT YOUR n8n WEBHOOK URL HERE.
+
+           Example:
+
+           const N8N_WEBHOOK_URL =
+           "https://your-n8n-domain.com/webhook/exam-reminder";
+
+        ================================================= */
+
+        const N8N_WEBHOOK_URL =
+            "https://aniket123.app.n8n.cloud/webhook-test/exam-reminder";
+
+
+
+        // Store exams
+
+        let exams = [];
+
+
+
+        /* =================================================
+           ADD EXAM
+        ================================================= */
+
+        async function addExam() {
+
+            const subject =
+                document.getElementById("subject")
+                .value.trim();
+
+            const date =
+                document.getElementById("date")
+                .value;
+
+            const time =
+                document.getElementById("time")
+                .value;
+
+            const status =
+                document.getElementById("status");
+
+            const button =
+                document.getElementById("addButton");
+
+
+            // Validate
+
+            if (
+                subject === "" ||
+                date === "" ||
+                time === ""
+            ) {
+
+                status.innerHTML =
+                    "Please fill in all exam details.";
+
+                status.className = "error";
+
+                return;
+            }
+
+
+            // Disable button
+
+            button.disabled = true;
+
+            button.innerText =
+                "⏳ Setting Reminder...";
+
+
+            status.innerHTML = "";
+
+
+            try {
+
+
+                /* =========================================
+                   SEND DATA TO n8n
+                ========================================= */
+
+                const response = await fetch(
+                    N8N_WEBHOOK_URL,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            subject: subject,
+
+                            exam_date: date,
+
+                            exam_time: time,
+
+                            created_at:
+                                new Date().toISOString()
+
+                        })
+
+                    }
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "n8n request failed"
+                    );
+
+                }
+
+
+                /* =========================================
+                   SAVE EXAM LOCALLY
+                ========================================= */
+
+                exams.push({
+
+                    id: Date.now(),
+
+                    subject: subject,
+
+                    date: date,
+
+                    time: time
+
+                });
+
+
+                displayExams();
+
+
+                status.innerHTML =
+                    "✓ Reminder successfully set!";
+
+                status.className =
+                    "success";
+
+
+                // Clear form
+
+                document.getElementById("subject")
+                    .value = "";
+
+                document.getElementById("date")
+                    .value = "";
+
+                document.getElementById("time")
+                    .value = "";
+
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+                status.innerHTML =
+                    "✕ Could not connect to the reminder service.";
+
+                status.className =
+                    "error";
+
+            }
+
+
+            finally {
+
+                button.disabled = false;
+
+                button.innerText =
+                    "🔔 Set Exam Reminder";
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           DISPLAY EXAMS
+        ================================================= */
+
+        function displayExams() {
+
+            const examList =
+                document.getElementById("examList");
+
+            const examCount =
+                document.getElementById("examCount");
+
+
+            examCount.innerText =
+                exams.length +
+                (exams.length === 1 ? " Exam" : " Exams");
+
+
+            if (exams.length === 0) {
+
+                examList.innerHTML = `
+
+                    <div class="empty">
+
+                        🎓 No exams added yet.
+
+                        <br>
+
+                        Add your first exam above
+                        to get started.
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+
+            // Sort exams
+
+            exams.sort(function(a, b) {
+
+                return new Date(
+                    a.date + " " + a.time
+                )
+                -
+                new Date(
+                    b.date + " " + b.time
+                );
+
+            });
+
+
+            examList.innerHTML = "";
+
+
+            exams.forEach(function(exam) {
+
+
+                const examDate =
+                    new Date(
+                        exam.date +
+                        " " +
+                        exam.time
+                    );
+
+
+                const now =
+                    new Date();
+
+
+                const difference =
+                    examDate - now;
+
+
+                const days =
+                    Math.ceil(
+                        difference /
+                        (1000 * 60 * 60 * 24)
+                    );
+
+
+                let countdown;
+
+
+                if (difference < 0) {
+
+                    countdown =
+                        "Exam completed";
+
+                }
+
+                else if (days === 0) {
+
+                    countdown =
+                        "Exam is today!";
+
+                }
+
+                else if (days === 1) {
+
+                    countdown =
+                        "Tomorrow";
+
+                }
+
+                else {
+
+                    countdown =
+                        days +
+                        " days remaining";
+
+                }
+
+
+                examList.innerHTML += `
+
+                    <div class="exam-card">
+
+                        <div class="exam-top">
+
+                            <div class="exam-name">
+
+                                <div class="subject-icon">
+
+                                    ${exam.subject
+                                        .charAt(0)
+                                        .toUpperCase()}
+
+                                </div>
+
+                                <h3>
+                                    ${exam.subject}
+                                </h3>
+
+                            </div>
+
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteExam(${exam.id})"
+                            >
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="exam-info">
+
+                            📅 ${exam.date}
+
+                            <br>
+
+                            ⏰ ${exam.time}
+
+                            <br>
+
+
+                            <span class="countdown">
+
+                                ⏳ ${countdown}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+
+        /* =================================================
+           DELETE EXAM
+        ================================================= */
+
+        function deleteExam(id) {
+
+            exams =
+                exams.filter(function(exam) {
+
+                    return exam.id !== id;
+
+                });
+
+
+            displayExams();
+
+        }
+
+
+
+        /* =================================================
+           AI STUDY TIP
+        ================================================= */
+
+        function generateSuggestion() {
+
+            const message =
+                document.getElementById("aiMessage");
+
+
+            if (exams.length === 0) {
+
+                message.innerHTML =
+                    "Add an exam first and I'll recommend what you should study.";
+
+                return;
+
+            }
+
+
+            let nearestExam =
+                exams[0];
+
+
+            exams.forEach(function(exam) {
+
+                const current =
+                    new Date(
+                        exam.date +
+                        " " +
+                        exam.time
+                    );
+
+
+                const nearest =
+                    new Date(
+                        nearestExam.date +
+                        " " +
+                        nearestExam.time
+                    );
+
+
+                if (current < nearest) {
+
+                    nearestExam = exam;
+
+                }
+
+            });
+
+
+            message.innerHTML = `
+
+                Your next exam is
+
+                <strong style="color:#c9a227;">
+                    ${nearestExam.subject}
+                </strong>.
+
+                <br><br>
+
+                📖 Try studying for
+                <strong>2 hours</strong> today.
+
+                <br><br>
+
+                🧠 Focus on important topics
+                and practice previous questions.
+
+            `;
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
+```
